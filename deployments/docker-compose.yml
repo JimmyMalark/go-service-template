@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deployments/Dockerfile
+
+    container_name: go-service-template
+
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+
+    command:
+      - serve
+      # - --config
+      # - /app/config.yaml
+
+    # volumes:
+    #   - ./config.yaml:/app/config.yaml:ro
+
+    environment:
+      TZ: UTC
+
+    # Uncomment when you add Postgres.
+    # depends_on:
+    #   - postgres
+
+  # postgres:
+  #   image: postgres:17-alpine
+  #
+  #   container_name: go-service-template-postgres
+  #
+  #   restart: unless-stopped
+  #
+  #   environment:
+  #     POSTGRES_DB: app
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: postgres
+  #
+  #   ports:
+  #     - "5432:5432"
+  #
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+
+# volumes:
+#   postgres_data:
